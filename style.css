@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Mogra&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Mogra&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
 
 * {
   margin: 0;
@@ -11,15 +11,14 @@
 
 .purple,
 .form-control {
-  color: #5E3B9C;
-  border: 1px solid #5E3B9C;
+  color: #5e3b9c;
+  border: 1px solid #5e3b9c;
   transition: 0.2s;
 }
 
 .purple:hover {
-  background-color: #5E3B9C;
+  background-color: #5e3b9c;
   color: white;
-
 }
 
 .text {
@@ -29,7 +28,6 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-size: cover;
-
 }
 
 .text2 {
@@ -54,6 +52,12 @@
   border: none;
   outline-style: none;
   border-radius: 8px;
+  transition: all 0.3s ease;
+}
+#input:focus {
+  border-color: purple;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px purple;
 }
 
 .fa-cart-plus,
@@ -63,6 +67,11 @@
   outline-style: none;
   cursor: pointer;
   margin-left: 30px;
+  transition: all 0.3s ease;
+}
+.fa-cart-plus:hover,
+.fa-trash-can:hover {
+  transform: scale(1.05);
 }
 
 button {
@@ -83,7 +92,6 @@ button {
   justify-content: space-between;
   align-items: center;
   box-shadow: 1px 1px 10px white;
-
 }
 
 .del-btn,
@@ -94,16 +102,43 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 8px;
 }
+.counter {
+  color: aliceblue;
+  margin: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 1px 1px 10px white;
+}
 
 /* mobile  */
 @media only screen and (max-width: 770px) {
+  #list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
   .box {
     width: 95%;
-    max-width: 700px;
+  }
+  #input {
+    width: 60%;
+  }
+  #list li {
+    color: aqua;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
   }
 
-  #input {
-    width: 100%;
-    max-width: 300px;
+  .counter {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
   }
 }

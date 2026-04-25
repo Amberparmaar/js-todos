@@ -6,6 +6,7 @@ function add() {
     let li = document.createElement("li");
     let text = document.createTextNode(input.value);
     li.appendChild(text);
+
     let status = document.createElement("span");
     status.innerText = " (Pending)";
     li.appendChild(status);
@@ -16,10 +17,15 @@ function add() {
       if (this.checked) {
         li.style.textDecoration = "line-through";
         status.innerText = " (Completed)";
+        completed++;
+        pending--;
       } else {
         li.style.textDecoration = "none";
         status.innerText = " (Pending)";
+        completed--;
+        pending++;
       }
+      updateCounter();
     });
 
     Swal.fire({
@@ -33,6 +39,9 @@ function add() {
     delbtn.appendChild(textDel); // "Delete" text ko button ke andar daal do
     li.appendChild(delbtn); // list mai delete btn add kia
     list.appendChild(li); // list mai li ko add kia takay screen par show ho
+    total++;
+    pending++;
+    updateCounter();
     delbtn.setAttribute("onclick", "delTask(this)"); // set attribute se del k button mai event run kia
     delbtn.classList.add("del-btn");
     input.value = ""; // text field ko empty kia
@@ -55,6 +64,11 @@ function add() {
 function delAll() {
   // remove all elements
   list.innerHTML = "";
+  total = 0;
+  completed = 0;
+  pending = 0;
+
+  updateCounter();
   Swal.fire({
     title: "Good Job!",
     text: "All Tasks Deleted Successfully 👍",
@@ -65,6 +79,19 @@ function delAll() {
 function delTask(btnDel) {
   // each list ko delete karny k liye
   btnDel.parentNode.parentNode.remove();
+  let li = btnDel.parentNode.parentNode;
+  let checkbox = li.querySelector("input");
+
+  total--;
+
+  if (checkbox.checked) {
+    completed--;
+  } else {
+    pending--;
+  }
+
+  li.remove();
+  updateCounter();
   Swal.fire({
     title: "Task Deleted",
     text: "Task Deleted Successfully 👍",
@@ -85,4 +112,14 @@ function editTask(btnEdit) {
       icon: "success",
     });
   }
+}
+
+let total = 0;
+let completed = 0;
+let pending = 0;
+
+function updateCounter() {
+  document.getElementById("total").innerText = total;
+  document.getElementById("completed").innerText = completed;
+  document.getElementById("pending").innerText = pending;
 }

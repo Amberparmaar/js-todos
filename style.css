@@ -116,19 +116,16 @@ button {
 
 /* mobile  */
 @media only screen and (max-width: 770px) {
-  #list li {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
   .box {
     width: 95%;
   }
   #input {
     width: 50%;
   }
+  ul#list {
+    padding-left: 0rem;
+  }
   #list li {
-    color: aqua;
     flex-direction: column;
     align-items: center;
     justify-content: center;

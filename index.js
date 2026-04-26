@@ -58,6 +58,12 @@ function add() {
     btnBox.appendChild(edit);
     btnBox.appendChild(delbtn);
     li.appendChild(btnBox);
+  } else {
+    Swal.fire({
+      title: "Task not Added",
+      text: "Please write the task first",
+      icon: "warning",
+    });
   }
 }
 
@@ -70,9 +76,11 @@ function delAll() {
 
   updateCounter();
   Swal.fire({
-    title: "Good Job!",
-    text: "All Tasks Deleted Successfully 👍",
-    icon: "success",
+    title: "All Task Deleted",
+    text: "Task Deleted Successfully 👍",
+    imageUrl: "https://cdn.dribbble.com/userupload/21306831/file/original-b78f1d142d6828e3cbf9c572f2daef89.gif",
+    imageWidth: 100,
+    imageHeight: 100
   });
 }
 
@@ -95,7 +103,9 @@ function delTask(btnDel) {
   Swal.fire({
     title: "Task Deleted",
     text: "Task Deleted Successfully 👍",
-    icon: "success",
+    imageUrl: "https://assets-v2.lottiefiles.com/a/f3c11932-117b-11ee-9738-5315416541eb/tIlKuSFdfc.gif",
+    imageWidth: 100,
+    imageHeight: 100
   });
 }
 
@@ -112,6 +122,7 @@ function editTask(btnEdit) {
       icon: "success",
     });
   }
+
 }
 
 let total = 0;

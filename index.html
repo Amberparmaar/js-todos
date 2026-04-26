@@ -1,90 +1,122 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <!-- bootstrap -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+  />
+  <!-- animated css  -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+  <!-- fontawsome cdn -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="./style.css" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Document</title>
-</head>
-<!-- bootstrap -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
-<!-- animated css  -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-<!-- fontawsome cdn -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-  integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-  crossorigin="anonymous" referrerpolicy="no-referrer" />
-<link rel="stylesheet" href="./style.css" />
-
-<body style="
-      background-image: url(./body.jpg);
+  <body
+    style="
+      background-image: url(&quot;https://cdnl.iconscout.com/lottie/premium/thumb/background-pattern-animation-gif-download-11986455.gif&quot;);
       background-repeat: no-repeat;
       background-size: cover;
+      backdrop-filter: blur(20px);
       min-height: 100vh;
-  height: auto;
-    ">
-  <nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container-xxl">
-      <a class="navbar-brand" style="color: #5e3b9c">To-Dos</a>
+      height: auto;
+    "
+  >
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-xxl">
+        <a class="navbar-brand" style="color: #5e3b9c">To-Dos</a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-      <div class="collapse navbar-collapse" id="navbarContent">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link active" href="#">Home</a>
-          </li>
-        </ul>
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+          </ul>
 
-        <!-- Right side -->
-        <form class="d-flex" role="search">
-          <input class="form-control me-2 shadow-none" type="search" placeholder="Search" />
-          <button class="btn purple" type="submit">SignOut</button>
-        </form>
+          <!-- Right side -->
+          <form class="d-flex" role="search">
+            <input
+              class="form-control me-2 shadow-none"
+              type="search"
+              placeholder="Search"
+            />
+            <button class="btn purple" type="submit">SignOut</button>
+          </form>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <h1 style="
+    <h1
+      style="
         font-size: 50px;
         text-align: center;
         font-weight: bold;
         color: white;
         margin: 20px;
-      " class="text animate__animated animate__flipInX animate__slow 2s animate__repeat-2 2">
-    To-Dos Task
-  </h1>
-  <p style="
+      "
+      class="text animate__animated animate__flipInX animate__slow 2s animate__repeat-2 2"
+    >
+      To-Dos Task
+    </h1>
+    <p
+      style="
         font-size: 20px;
         text-align: center;
         font-weight: bold;
         color: white;
         margin: 20px;
-      " class="text2 animate__animated animate__flipInX animate__slow 2s animate__repeat-2 2">
-    Your Goals, Your Checklist, Your Success
-  </p>
-  <div class="box">
-    <input type="text" id="input" placeholder="Enter a task"
-      onfocus="style.border = '1px solid rgba(168, 85, 247, 0.8)'" />
-    <button onclick="add()"><i class="fa-solid fa-cart-plus"></i></button>
-    <button onclick="delAll()"><i class="fa-solid fa-trash-can"></i></button>
+      "
+      class="text2 animate__animated animate__flipInX animate__slow 2s animate__repeat-2 2"
+    >
+      Your Goals, Your Checklist, Your Success
+    </p>
+    <div class="box">
+      <input
+        type="text"
+        id="input"
+        placeholder="Enter a task"
+        onfocus="style.border = '1px solid rgba(168, 85, 247, 0.8)'"
+      />
+      <button onclick="add()"><i class="fa-solid fa-cart-plus"></i></button>
+      <button onclick="delAll()"><i class="fa-solid fa-trash-can"></i></button>
 
-    <ul id="list"></ul>
-    <div class="counter">
-      <p>Total: <span id="total">0</span></p>
-      <p>Completed: <span id="completed">0</span></p>
-      <p>Pending: <span id="pending">0</span></p>
+      <ul id="list"></ul>
+      <div class="counter">
+        <p>Total: <span id="total">0</span></p>
+        <p>Completed: <span id="completed">0</span></p>
+        <p>Pending: <span id="pending">0</span></p>
+      </div>
     </div>
 
-  </div>
-
-  <!-- bootstrap -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" />
-  <!-- sweet alert -->
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="./index.js"></script>
-</body>
-
+    <!-- bootstrap -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    />
+    <!-- sweet alert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./index.js"></script>
+  </body>
 </html>
